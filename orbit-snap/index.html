@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" />
+    <title>Orbit Snap</title>
+    <style>
+      body {
+        margin: 0;
+        background: transparent;
+        color: inherit;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        height: 100dvh;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+
+      #load-error {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: transparent;
+        color: inherit;
+        font-size: 18px;
+        line-height: 1.5;
+        font-family: inherit;
+        text-align: center;
+      }
+
+      #load-error[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="load-error" role="alert" hidden>
+      Orbit Snap could not load. Check your internet connection and reload the page.
+    </div>
+    <script>
+      window.showOrbitSnapLoadError = () => {
+        document.getElementById('load-error').hidden = false;
+      };
+
+      window.addEventListener(
+        'error',
+        (event) => {
+          if (
+            event.target instanceof HTMLScriptElement &&
+            event.target.src.includes('phaser@3.80.1')
+          ) {
+            window.showOrbitSnapLoadError();
+          }
+        },
+        true,
+      );
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
